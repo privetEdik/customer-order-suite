@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  jackson:
+    time-zone: UTC
+  application:
+    name: customer-order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5435/orders
+    username: app
+    password: app
+    hikari:
+      data-source-properties:
+        options: "-c TimeZone=UTC"
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  web:
+    resources:
+      add-mappings: true
+
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    urls:
+      - name: public
+        url: /v3/api-docs/public
+    urls-primary-name: public
+
+
+

@@ -1,0 +1,9 @@
+server:
+  port: 8081
+
+sim:
+  base-url: http://localhost:8080  # URL customer-order-service
+
+spring:
+  main:
+    banner-mode: off

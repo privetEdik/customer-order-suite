@@ -1,0 +1,12 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:13
+    container_name: db
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      TZ: UTC
+    ports: ["5435:5432"]
+
